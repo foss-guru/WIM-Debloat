@@ -236,7 +236,6 @@ if ($NO_IMPORT -ne 'y') {
         $selectorWIM.ShowNewFolderButton = $true
         if ($selectorWIM.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
             Copy-Item -Path "$WIM" -Destination $selectorWIM.SelectedPath
-            Copy-Item -Path "$local_esd" -Destination $selectorWIM.SelectedPath -ErrorAction SilentlyContinue
             if (Test-Path -Path ($selectorWIM.SelectedPath + "\install.wim")) {
                 Write-Output ("Results saved to: " + $selectorWIM.SelectedPath);
                 Get-ChildItem -Path $selectorWIM.SelectedPath | Select-Object Name, Length, Directory, LastWriteTime | Format-Table
